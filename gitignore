@@ -3,4 +3,4 @@ __pycache__/
 *.pyc
 db.sqlite3
 .env
-db.sqlite3git push -u origin main
+db.sqlite3
