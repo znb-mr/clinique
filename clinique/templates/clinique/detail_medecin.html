@@ -1,0 +1,7 @@
+{% extends 'clinique/base.html' %}
+{% block content %}
+<h2>{{ m.nom }}</h2>
+<p><b>Spécialité :</b> {{ m.specialite }}</p><p><b>Service :</b> {{ m.service.nom }} - Étage {{ m.service.etage }}</p><p><b>Téléphone :</b> {{ m.telephone }}</p>
+<h4>Ses rendez-vous</h4><ul>{% for r in m.rendezvous.all %}<li>{{ r.date }} {{ r.heure }} - {{ r.patient.nom }} - {{ r.motif }}</li>{% empty %}<li>Aucun rendez-vous</li>{% endfor %}</ul>
+<a href="{% url 'liste_medecins' %}" class="btn btn-secondary">Retour</a>
+{% endblock %}

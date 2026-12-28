@@ -1,0 +1,9 @@
+{% extends 'clinique/base.html' %}
+{% block content %}
+<h1>Bienvenue à la Clinique</h1>
+<p>Patients : {{ nb_patients }} | Rendez-vous : {{ nb_rdv }}</p>
+<h3>Nos Services</h3>
+<ul>{% for s in services %}<li>{{ s.nom }} - Étage {{ s.etage }}</li>{% empty %}<li>Aucun service</li>{% endfor %}</ul>
+<h3>Nos Médecins</h3>
+<div class="row">{% for m in medecins %}<div class="col-md-4"><div class="card mb-3"><div class="card-body"><h5>{{ m.nom }}</h5><p>{{ m.specialite }} - {{ m.service.nom }}</p><a href="{% url 'detail_medecin' m.pk %}" class="btn btn-primary btn-sm">Voir</a></div></div></div>{% endfor %}</div>
+{% endblock %}

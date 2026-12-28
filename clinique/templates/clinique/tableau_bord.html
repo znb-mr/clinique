@@ -1,0 +1,8 @@
+{% extends 'clinique/base.html' %}
+{% block content %}
+<h2>Tableau de bord</h2>
+<h4>Total Recettes : {{ total_recettes }} MRU</h4>
+<h4>Rendez-vous par service</h4><ul>{% for r in rdv_par_service %}<li>{{ r.medecin__service__nom }} : {{ r.total }}</li>{% endfor %}</ul>
+<h4>Rendez-vous par mois</h4><ul>{% for r in rdv_par_mois %}<li>{{ r.mois|date:"M Y" }} : {{ r.total }}</li>{% endfor %}</ul>
+<h4>Par Assurance</h4><table class="table"><tr><th>Assurance</th><th>Total</th><th>Payé par Assurance</th><th>Payé par Patient</th></tr>{% for a in par_assurance %}<tr><td>{{ a.rendezvous__patient__assurance__nom }}</td><td>{{ a.total }}</td><td>{{ a.part_assurance|floatformat:2 }}</td><td>{{ a.part_patient|floatformat:2 }}</td></tr>{% endfor %}</table>
+{% endblock %}

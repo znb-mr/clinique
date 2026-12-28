@@ -1,0 +1,9 @@
+{% extends 'clinique/base.html' %}
+{% block content %}
+<h2>Données de référence</h2>
+<h4>Services</h4>
+<ul>{% for s in services %}<li>{{ s.nom }} - Étage {{ s.etage }}</li>{% endfor %}</ul>
+<h4>Assurances</h4>
+<ul>{% for a in assurances %}<li>{{ a.nom }} - {{ a.taux }}%</li>{% endfor %}</ul>
+<p><i>Gérer dans l'admin : <a href="/admin/">/admin/</a></i></p>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends 'clinique/base.html' %}
+{% block content %}
+<h2>Patients <a href="{% url 'ajouter_patient' %}" class="btn btn-success">+ Ajouter</a></h2>
+<form method="get" class="mb-3"><input name="q" value="{{ q }}" placeholder="Rechercher nom ou carte" class="form-control" style="display:inline-block;width:300px"> <button class="btn btn-primary">Rechercher</button></form>
+<table class="table table-striped"><tr><th>Nom</th><th>Carte</th><th>Téléphone</th><th>Naissance</th><th>Assurance</th><th>Actions</th></tr>
+{% for p in patients %}<tr><td>{{ p.nom }}</td><td>{{ p.numero_carte }}</td><td>{{ p.telephone }}</td><td>{{ p.date_naissance }}</td><td>{{ p.assurance.nom }}</td><td><a href="{% url 'modifier_patient' p.pk %}">Modifier</a> | <a href="{% url 'supprimer_patient' p.pk %}">Supprimer</a></td></tr>{% endfor %}</table>
+{% endblock %}

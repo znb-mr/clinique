@@ -1,0 +1,7 @@
+{% extends 'clinique/base.html' %}
+{% block content %}
+<h2>Planning / Rendez-vous <a href="{% url 'ajouter_rdv' %}" class="btn btn-success">+ Nouveau</a></h2>
+<form method="get" class="mb-3">Médecin: <select name="medecin"><option value="">Tous</option>{% for m in medecins %}<option value="{{ m.id }}">{{ m.nom }}</option>{% endfor %}</select> Date: <input type="date" name="date"> <button class="btn btn-primary">Filtrer</button></form>
+<table class="table table-striped"><tr><th>Date</th><th>Heure</th><th>Patient</th><th>Médecin</th><th>Motif</th><th>Secrétaire</th></tr>
+{% for r in rdv %}<tr><td>{{ r.date }}</td><td>{{ r.heure }}</td><td>{{ r.patient.nom }}</td><td>{{ r.medecin.nom }}</td><td>{{ r.motif }}</td><td>{{ r.secretaire.username }}</td></tr>{% empty %}<tr><td colspan="6">Aucun rendez-vous</td></tr>{% endfor %}</table>
+{% endblock %}

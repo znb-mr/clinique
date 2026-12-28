@@ -1,0 +1,5 @@
+{% extends 'clinique/base.html' %}
+{% block content %}
+<h2>{{ titre }}</h2>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn btn-success">Enregistrer</button> <a href="javascript:history.back()" class="btn btn-secondary">Retour</a></form>
+{% endblock %}

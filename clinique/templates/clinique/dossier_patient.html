@@ -1,0 +1,11 @@
+{% extends 'clinique/base.html' %}
+{% block content %}
+<h2>Dossier Patient par Carte</h2>
+<form method="get" class="mb-3"><input name="numero_carte" value="{{ numero }}" placeholder="Numéro de carte ex: CARTE001" class="form-control" style="display:inline-block;width:300px"> <button class="btn btn-primary">Rechercher</button></form>
+{% if patient %}
+<h3>{{ patient.nom }} - Carte {{ patient.numero_carte }}</h3>
+<p>Téléphone : {{ patient.telephone }} | Naissance : {{ patient.date_naissance }} | Assurance : {{ patient.assurance.nom }} ({{ patient.assurance.taux }}%)</p>
+<h4>Historique</h4>
+{% for r in patient.rendezvous.all %}<div class="card mb-2"><div class="card-body"><b>{{ r.date }} {{ r.heure }}</b> - Dr {{ r.medecin.nom }} ({{ r.medecin.service.nom }}) - Motif : {{ r.motif }}<ul>{% for c in r.consultations.all %}<li>Diagnostic : {{ c.diagnostic }} - Prix : {{ c.prix }} MRU</li>{% endfor %}</ul></div></div>{% empty %}<p>Aucun rendez-vous</p>{% endfor %}
+{% elif numero %}<div class="alert alert-danger">Patient non trouvé</div>{% endif %}
+{% endblock %}

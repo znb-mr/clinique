@@ -1,0 +1,6 @@
+{% extends 'clinique/base.html' %}
+{% block content %}
+<h2>Consultations <a href="{% url 'ajouter_consultation' %}" class="btn btn-success">+ Nouvelle</a></h2>
+<table class="table table-striped"><tr><th>Patient</th><th>Médecin</th><th>Diagnostic</th><th>Prix (MRU)</th><th>Date RDV</th></tr>
+{% for c in consultations %}<tr><td>{{ c.rendezvous.patient.nom }}</td><td>{{ c.rendezvous.medecin.nom }}</td><td>{{ c.diagnostic }}</td><td>{{ c.prix }}</td><td>{{ c.rendezvous.date }}</td></tr>{% endfor %}</table>
+{% endblock %}

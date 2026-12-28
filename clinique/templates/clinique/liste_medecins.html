@@ -1,0 +1,6 @@
+{% extends 'clinique/base.html' %}
+{% block content %}
+<h2>Médecins <a href="{% url 'ajouter_medecin' %}" class="btn btn-success">+ Ajouter</a></h2>
+<table class="table table-striped"><tr><th>Nom</th><th>Spécialité</th><th>Service</th><th>Téléphone</th><th>Actions</th></tr>
+{% for m in medecins %}<tr><td>{{ m.nom }}</td><td>{{ m.specialite }}</td><td>{{ m.service.nom }}</td><td>{{ m.telephone }}</td><td><a href="{% url 'detail_medecin' m.pk %}">Voir</a> | <a href="{% url 'modifier_medecin' m.pk %}">Modifier</a> | <a href="{% url 'supprimer_medecin' m.pk %}">Supprimer</a></td></tr>{% endfor %}</table>
+{% endblock %}
